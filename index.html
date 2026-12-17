@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PlanEasy Events | Event Decoration Enquiry, Indore</title>
+<meta name="description" content="Plan your birthday, wedding, anniversary, baby shower or corporate event with PlanEasy Events, Indore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body data-theme="other">
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <div class="hero-img" id="heroImgs"></div>
+  <div class="hero-copy">
+    <p class="mark"><span id="heroIcon">✨</span> PlanEasy Events</p>
+    <h1 id="heroTitle">Let's Plan Your Perfect Event</h1>
+    <p class="lead" id="heroLead">Choose your event below and watch this page transform for your celebration.</p>
+    <p class="contact">
+      <a class="pill" href="https://wa.me/919179003882" target="_blank" rel="noopener">WhatsApp +91 91790 03882</a>
+      <a class="pill" href="https://www.instagram.com/planeasy_" target="_blank" rel="noopener">Instagram @planeasy_</a>
+    </p>
+  </div>
+</header>
+
+<main class="shell">
+  <form id="enquiryForm" novalidate autocomplete="on">
+    <div class="track"><i id="bar"></i></div>
+    <ol class="dots" id="dots" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+    <p class="stepmeta" id="stepMeta" aria-live="polite"></p>
+
+    <section class="step" data-step="1">
+      <h2 tabindex="-1">Event details</h2>
+      <p class="sub">Which event is it, and when and where is it happening?</p>
+      <fieldset class="field">
+        <legend class="lbl">Event category <span class="req">*</span></legend>
+        <div class="cats" id="g-category"></div>
+        <p class="err" id="err-category" hidden></p>
+      </fieldset>
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="eventDate">Event date <span class="req">*</span></label>
+          <input id="eventDate" type="date">
+          <p class="err" id="err-eventDate" hidden></p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="eventTime">Event time <span class="req">*</span></label>
+          <input id="eventTime" type="time">
+          <p class="err" id="err-eventTime" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="venue">Venue name <span class="req">*</span></label>
+        <input id="venue" type="text" maxlength="120" placeholder="e.g. home terrace, banquet hall, garden">
+        <p class="err" id="err-venue" hidden></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="address">Complete address <span class="req">*</span></label>
+        <textarea id="address" maxlength="300" placeholder="Colony, area and landmark"></textarea>
+        <p class="err" id="err-address" hidden></p>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="city">City <span class="req">*</span></label>
+          <input id="city" type="text" maxlength="60" value="Indore" autocomplete="address-level2">
+          <p class="err" id="err-city" hidden></p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="guests">Guests (approx.) <span class="req">*</span></label>
+          <input id="guests" type="number" inputmode="numeric" min="1" max="10000" placeholder="50">
+          <p class="err" id="err-guests" hidden></p>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend class="lbl">Indoor or outdoor? <span class="req">*</span></legend>
+        <div class="chips" id="g-setting"></div>
+        <p class="err" id="err-setting" hidden></p>
+      </fieldset>
+    </section>
+
+    <section class="step" data-step="2" hidden>
+      <h2 tabindex="-1">Contact details</h2>
+      <p class="sub">How can we reach you?</p>
+      <div class="field">
+        <label class="lbl" for="name">Full name <span class="req">*</span></label>
+        <input id="name" type="text" maxlength="80" autocomplete="name">
+        <p class="err" id="err-name" hidden></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="mobile">Mobile number <span class="req">*</span></label>
+        <div class="phone"><b>+91</b><input id="mobile" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel-national" placeholder="98765 43210"></div>
+        <p class="err" id="err-mobile" hidden></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="whatsapp">WhatsApp number <span class="req">*</span></label>
+        <div class="phone"><b>+91</b><input id="whatsapp" type="tel" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="98765 43210"></div>
+        <label class="check"><input type="checkbox" id="waSame" checked> My mobile number is also my WhatsApp number</label>
+        <p class="err" id="err-whatsapp" hidden></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="email">Email <span class="opt-tag">(optional)</span></label>
+        <input id="email" type="email" maxlength="100" autocomplete="email" placeholder="name@example.com">
+        <p class="err" id="err-email" hidden></p>
+      </div>
+      <fieldset class="field">
+        <legend class="lbl">Preferred contact method <span class="req">*</span></legend>
+        <div class="chips" id="g-contact"></div>
+        <p class="err" id="err-contact" hidden></p>
+      </fieldset>
+    </section>
+
+    <section class="step" data-step="3" hidden>
+      <h2 tabindex="-1">Services required</h2>
+      <p class="sub">Select everything you need. You can choose more than one.</p>
+      <fieldset class="field">
+        <legend class="lbl" id="decoLabel">Decoration options</legend>
+        <div class="decos" id="g-decos"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="lbl">Services needed <span class="req">*</span></legend>
+        <div class="chips" id="g-services"></div>
+        <p class="err" id="err-services" hidden></p>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="lbl">Decoration style</legend>
+        <div class="chips" id="g-style"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="lbl">Preferred decoration type</legend>
+        <div class="chips" id="g-decoType"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="lbl">Preferred colour palette</legend>
+        <div class="palettes" id="g-palette"></div>
+        <input id="colourOther" type="text" maxlength="80" placeholder="Any other colour or combination" aria-label="Other colours">
+      </fieldset>
+      <fieldset class="field">
+        <legend class="lbl">Theme inspiration</legend>
+        <div class="chips" id="g-inspiration"></div>
+      </fieldset>
+      <div class="field">
+        <label class="lbl" for="customTheme">Custom event theme <span class="opt-tag">(optional)</span></label>
+        <input id="customTheme" type="text" maxlength="120" placeholder="e.g. jungle safari, under the stars">
+      </div>
+      <div class="field">
+        <label class="lbl" for="otherReq" id="otherReqLabel">Other requirements</label>
+        <textarea id="otherReq" maxlength="500" placeholder="e.g. cake table, photo booth, welcome board, return gifts"></textarea>
+      </div>
+      <aside class="preview" aria-live="polite">
+        <p class="tag">Inspiration preview only, not a confirmed decoration design</p>
+        <h3>Your Event Theme Preview</h3>
+        <div class="pv-grid" id="pvGrid"></div>
+        <p class="pv-text" id="pvText"></p>
+      </aside>
+    </section>
+
+    <section class="step" data-step="4" hidden>
+      <h2 tabindex="-1">Event budget</h2>
+      <p class="sub">Choose an approximate budget so we can suggest the right package.</p>
+      <fieldset class="field">
+        <legend class="lbl">Budget range <span class="req">*</span></legend>
+        <div class="chips grid" id="g-budget"></div>
+        <p class="err" id="err-budget" hidden></p>
+      </fieldset>
+      <div class="field" id="customWrap" hidden>
+        <label class="lbl" for="customBudget">Your budget (₹) <span class="req">*</span></label>
+        <input id="customBudget" type="number" inputmode="numeric" min="1" placeholder="e.g. 75000">
+        <p class="err" id="err-customBudget" hidden></p>
+      </div>
+      <p class="note">Your final quotation is sent separately, based on your requirements and vendor availability.</p>
+    </section>
+
+    <section class="step" data-step="5" hidden>
+      <h2 tabindex="-1">Inspiration and references</h2>
+      <p class="sub">Share designs you like. This step is optional.</p>
+      <div class="field">
+        <label class="lbl" for="links">Pinterest or Instagram links</label>
+        <textarea id="links" maxlength="600" placeholder="One link per line"></textarea>
+        <p class="err" id="err-links" hidden></p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="notes">Additional instructions</label>
+        <textarea id="notes" maxlength="600" placeholder="Anything else we should know"></textarea>
+      </div>
+      <p class="note"><strong>Decoration or venue photos:</strong> these can't be uploaded in this form. After WhatsApp opens, send your photos in that chat, or message us on Instagram.</p>
+    </section>
+
+    <section class="step" data-step="6" hidden>
+      <h2 tabindex="-1">Review and submit</h2>
+      <p class="sub">Please check everything. Use Edit to change anything.</p>
+      <div id="summary"></div>
+      <details>
+        <summary>Privacy and cancellation policy</summary>
+        <div>
+          <h4>Privacy</h4>
+          <p>Your details are used only to plan your event and are shared only with PlanEasy team members and the vendors needed for your booking. They are never made public.</p>
+          <h4>Booking and cancellation</h4>
+          <p>This form is an enquiry, not a confirmed booking. A booking is confirmed only after you approve the quotation, vendor availability is verified and your advance payment is verified. Cancellation and refund terms are stated in your quotation.</p>
+        </div>
+      </details>
+      <div class="field">
+        <label class="check consent"><input type="checkbox" id="consent"> I have checked my details. PlanEasy may contact me about this enquiry by call or WhatsApp.</label>
+        <p class="err" id="err-consent" hidden></p>
+      </div>
+      <p class="fine">On the next screen you will get a button to send this enquiry on WhatsApp. It reaches our team only when you send it.</p>
+    </section>
+
+    <div class="nav">
+      <button type="button" class="btn ghost" id="backBtn" hidden>Back</button>
+      <button type="submit" class="btn main" id="nextBtn">Next</button>
+    </div>
+  </form>
+
+  <section class="done" id="success" hidden>
+    <svg class="tick" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><path d="M24 41l11 11 22-24"/></svg>
+    <h2 tabindex="-1" id="successTitle">Your enquiry is ready. One last step!</h2>
+    <p class="sub">Tap the button below to send this enquiry to PlanEasy on WhatsApp. It reaches our team only when you send it. This is an enquiry, not a confirmed booking.</p>
+    <div class="idbox"><small>Enquiry ID</small><strong id="successId"></strong></div>
+    <p class="fine" id="dupNote" hidden>This enquiry was already created earlier, so the same ID is shown.</p>
+    <div class="stack">
+      <a class="btn" id="waBtn" href="https://wa.me/919179003882" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+      <button type="button" class="btn ghost" id="copyBtn">Copy enquiry</button>
+      <button type="button" class="btn ghost" id="againBtn">Start new enquiry</button>
+      <a class="btn ghost" href="https://www.instagram.com/planeasy_" target="_blank" rel="noopener">Visit Instagram</a>
+    </div>
+    <p class="status" id="copyStatus" role="status"></p>
+    <p class="fine">If WhatsApp doesn't open, send the message to <strong>+91 91790 03882</strong>.</p>
+    <details id="msgDetails">
+      <summary>View the message that will be sent</summary>
+      <pre id="msgPreview"></pre>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p>PlanEasy Events &middot; Indore, Madhya Pradesh</p>
+    <p>WhatsApp +91 91790 03882 &middot; <a href="https://www.instagram.com/planeasy_" target="_blank" rel="noopener">@planeasy_</a></p>
+  </footer>
+</main>
+</body>
+</html>
